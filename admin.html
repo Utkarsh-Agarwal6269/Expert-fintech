@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Owner portal for Expert Fintech Private Limited.">
+  <title>Owner Portal | Expert Fintech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    const EF_CLOUD = { url: "https://yianrazhbqubbcryilze.supabase.co", apiKey: "sb_publishable_sO4VEPb7P9WTxe35AF7muw_0jeIfVyQ", clientId: "expert-fintech" };
+    tailwind.config={theme:{extend:{colors:{midnight:'#060E1F',gold:'#D97706',sapphire:'#2563EB',card:'#0F1E36'},fontFamily:{sans:['Plus Jakarta Sans','sans-serif'],display:['Playfair Display','serif']}}}};
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif}h1,h2,h3{font-family:'Playfair Display',serif}</style>
+</head>
+<body class="min-h-screen bg-midnight text-slate-100">
+  <main>
+    <section id="loginScreen" class="flex min-h-screen items-center justify-center px-4 py-10">
+      <div class="w-full max-w-md rounded-3xl border border-white/10 bg-card p-7 shadow-2xl sm:p-9">
+        <div class="mb-7 text-center">
+          <img src="logo.png" alt="Expert Fintech" class="mx-auto mb-5 h-16 w-auto rounded-lg bg-white p-2">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-400">Expert Fintech Private Limited</p>
+          <h1 class="mt-2 text-3xl font-bold text-white">Owner Portal</h1>
+          <p class="mt-3 text-sm text-slate-400">Sign in with the owner account configured in Supabase Auth.</p>
+        </div>
+        <form id="loginForm" class="space-y-4">
+          <label class="block text-sm font-semibold text-slate-200">Email
+            <input id="loginEmail" type="email" autocomplete="username" required value="admin@expertfintech.com" class="mt-2 w-full rounded-xl border border-white/10 bg-midnight px-4 py-3 text-white outline-none focus:border-amber-500">
+          </label>
+          <label class="block text-sm font-semibold text-slate-200">Password
+            <span class="mt-2 flex rounded-xl border border-white/10 bg-midnight focus-within:border-amber-500">
+              <input id="loginPassword" type="password" autocomplete="current-password" required class="min-w-0 flex-1 rounded-l-xl bg-transparent px-4 py-3 text-white outline-none">
+              <button id="togglePassword" type="button" class="px-4 text-xs font-bold text-amber-300 hover:text-amber-200" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <p id="loginError" class="hidden rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-sm text-red-200" role="alert"></p>
+          <button id="loginButton" class="w-full rounded-xl bg-gold px-5 py-3.5 font-bold text-white transition hover:bg-amber-600" type="submit">Sign in securely</button>
+        </form>
+        <p class="mt-4 text-center text-xs leading-5 text-slate-500">The Owner Portal requires a configured Supabase project, an active owner account, and restrictive Row Level Security policies.</p>
+        <a href="index.html" class="mt-6 block text-center text-sm font-semibold text-slate-400 underline hover:text-amber-300">← Back to Website</a>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden min-h-screen">
+      <header class="border-b border-white/10 bg-card/80">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-3"><img src="logo.png" alt="" class="h-10 w-auto rounded bg-white p-1"><div><p class="text-xs font-bold uppercase tracking-widest text-amber-400">Expert Fintech</p><h1 class="text-xl font-bold">Owner Dashboard</h1></div></div>
+          <div class="flex items-center gap-3"><span id="ownerEmail" class="hidden text-sm text-slate-400 sm:inline"></span><button id="logoutButton" class="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold hover:border-amber-400 hover:text-amber-300">Sign out</button></div>
+        </div>
+      </header>
+      <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+        <div id="dashboardError" class="mb-5 hidden rounded-xl border border-red-400/20 bg-red-500/10 p-4 text-sm text-red-200" role="alert"></div>
+        <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Lead summary">
+          <article class="rounded-2xl border border-white/10 bg-card p-5"><p class="text-sm text-slate-400">Total Enquiries</p><p id="totalCount" class="mt-2 text-3xl font-extrabold text-white">0</p></article>
+          <article class="rounded-2xl border border-white/10 bg-card p-5"><p class="text-sm text-slate-400">New Leads</p><p id="newCount" class="mt-2 text-3xl font-extrabold text-amber-300">0</p></article>
+          <article class="rounded-2xl border border-white/10 bg-card p-5"><p class="text-sm text-slate-400">In Review / Sanctioned</p><p id="progressCount" class="mt-2 text-3xl font-extrabold text-blue-300">0</p></article>
+          <a href="https://wa.me/918445345210" target="_blank" rel="noopener" class="rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-5 transition hover:bg-emerald-500/15"><p class="text-sm text-emerald-200">Direct Owner WhatsApp</p><p class="mt-2 text-xl font-extrabold text-emerald-300">+91 84453 45210</p><p class="mt-1 text-xs text-emerald-100/60">Open WhatsApp →</p></a>
+        </section>
+        <section class="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-card">
+          <div class="flex flex-col gap-4 border-b border-white/10 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+            <div><h2 class="text-2xl font-bold">Leads Management</h2><p class="mt-1 text-sm text-slate-400">Review and update customer enquiries.</p></div>
+            <div class="flex flex-wrap gap-2">
+              <button id="refreshButton" class="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold hover:border-sapphire hover:text-blue-300">↻ Refresh</button>
+              <button id="addLeadButton" class="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-white hover:bg-amber-600">+ Add Manual Lead</button>
+              <button id="exportButton" class="rounded-lg bg-sapphire px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-500">Export CSV</button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 border-b border-white/10 p-4 sm:flex-row">
+            <label class="flex-1"><span class="sr-only">Search leads</span><input id="searchInput" type="search" placeholder="Search name, phone, service or amount…" class="w-full rounded-lg border border-white/10 bg-midnight px-4 py-2.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sapphire"></label>
+            <label class="text-sm text-slate-400">Status
+              <select id="statusFilter" class="ml-2 rounded-lg border border-white/10 bg-midnight px-3 py-2.5 text-sm text-white outline-none focus:border-sapphire">
+                <option>All</option><option>New</option><option>Contacted</option><option>In Review</option><option>Sanctioned</option><option>Closed</option>
+              </select>
+            </label>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[1050px] text-left text-sm">
+              <thead class="bg-midnight/70 text-xs uppercase tracking-wider text-slate-400"><tr><th class="px-4 py-4">Date &amp; Time</th><th class="px-4 py-4">Customer Name</th><th class="px-4 py-4">Phone</th><th class="px-4 py-4">Loan / Service Type</th><th class="px-4 py-4">Amount</th><th class="px-4 py-4">Live Status</th><th class="px-4 py-4">Actions</th></tr></thead>
+              <tbody id="leadsTable" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="hidden px-5 py-12 text-center text-sm text-slate-400">No leads match your search.</p>
+        </section>
+        <p class="mt-5 text-center text-xs text-slate-500"><a href="index.html" class="underline hover:text-amber-300">← Back to Website</a></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="leadModal" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-white/10 bg-card p-0 text-white shadow-2xl backdrop:bg-black/70">
+    <form id="manualLeadForm" class="p-6 sm:p-7">
+      <div class="mb-5 flex items-center justify-between"><div><p class="text-xs font-bold uppercase tracking-widest text-amber-400">Walk-in / call enquiry</p><h2 class="mt-1 text-2xl font-bold">Add Manual Lead</h2></div><button id="closeModal" type="button" class="rounded-lg px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white" aria-label="Close dialog">✕</button></div>
+      <div class="space-y-4">
+        <label class="block text-sm font-semibold">Customer Name<input name="name" required class="mt-2 w-full rounded-lg border border-white/10 bg-midnight px-3 py-2.5 font-normal outline-none focus:border-sapphire"></label>
+        <label class="block text-sm font-semibold">Phone<input name="phone" type="tel" required class="mt-2 w-full rounded-lg border border-white/10 bg-midnight px-3 py-2.5 font-normal outline-none focus:border-sapphire"></label>
+        <label class="block text-sm font-semibold">Loan / Service Type<input name="service" required class="mt-2 w-full rounded-lg border border-white/10 bg-midnight px-3 py-2.5 font-normal outline-none focus:border-sapphire" placeholder="e.g. Home Loan"></label>
+        <label class="block text-sm font-semibold">Amount<input name="amount" class="mt-2 w-full rounded-lg border border-white/10 bg-midnight px-3 py-2.5 font-normal outline-none focus:border-sapphire" placeholder="Optional"></label>
+      </div>
+      <p id="modalError" class="mt-4 hidden text-sm text-red-300" role="alert"></p>
+      <div class="mt-6 flex justify-end gap-3"><button id="cancelModal" type="button" class="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold">Cancel</button><button id="saveManualLead" type="submit" class="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold">Save Lead</button></div>
+    </form>
+  </dialog>
+
+  <script>
+    const OWNER_EMAIL = "admin@expertfintech.com";
+    const STATUSES = ["New", "Contacted", "In Review", "Sanctioned", "Closed"];
+    const SESSION_KEY = "ef_owner_session";
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboard = document.getElementById("dashboard");
+    const loginError = document.getElementById("loginError");
+    const dashboardError = document.getElementById("dashboardError");
+    const leadsTable = document.getElementById("leadsTable");
+    const leadModal = document.getElementById("leadModal");
+    let leads = [];
+    let owner = null;
+    let authSession = null;
+
+    function cloudConfigured() {
+      return EF_CLOUD.url.startsWith("https://") && !EF_CLOUD.url.includes("PASTE_YOUR_SUPABASE_URL_HERE")
+        && !EF_CLOUD.apiKey.includes("PASTE_YOUR_PUBLISHABLE_OR_ANON_KEY_HERE");
+    }
+
+    function readSession() {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (!saved) return null;
+      try { return JSON.parse(saved); }
+      catch { sessionStorage.removeItem(SESSION_KEY); return null; }
+    }
+
+    function saveSession(session) {
+      authSession = session;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    }
+
+    function clearSession() {
+      authSession = null;
+      owner = null;
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    function showLogin(message = "") {
+      dashboard.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      loginError.textContent = message;
+      loginError.classList.toggle("hidden", !message);
+    }
+
+    function showDashboard() {
+      loginScreen.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      document.getElementById("ownerEmail").textContent = owner?.email || "";
+    }
+
+    function authHeaders() {
+      return { apikey: EF_CLOUD.apiKey, "Content-Type": "application/json" };
+    }
+
+    async function signIn(email, password) {
+      const response = await fetch(`${EF_CLOUD.url}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ email, password })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.msg || result.message || "Sign-in failed. Check your credentials.");
+      return result;
+    }
+
+    async function validAccessToken() {
+      if (!authSession?.access_token) throw new Error("Your session has expired. Please sign in again.");
+      if (authSession.expires_at && authSession.expires_at * 1000 > Date.now() + 30000) return authSession.access_token;
+      if (!authSession.refresh_token) throw new Error("Your session has expired. Please sign in again.");
+      const response = await fetch(`${EF_CLOUD.url}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ refresh_token: authSession.refresh_token })
+      });
+      const renewed = await response.json();
+      if (!response.ok) {
+        clearSession();
+        throw new Error("Your session has expired. Please sign in again.");
+      }
+      renewed.expires_at = Math.floor(Date.now() / 1000) + renewed.expires_in;
+      saveSession(renewed);
+      owner = renewed.user;
+      return renewed.access_token;
+    }
+
+    async function apiFetch(path, options = {}) {
+      const token = await validAccessToken();
+      const response = await fetch(`${EF_CLOUD.url}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: EF_CLOUD.apiKey,
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+          Prefer: "return=representation",
+          ...options.headers
+        }
+      });
+      if (response.status === 401) {
+        clearSession();
+        throw new Error("Your session has expired. Please sign in again.");
+      }
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(detail || `Request failed (${response.status}). Check the leads table and its Row Level Security policies.`);
+      }
+      if (response.status === 204) return [];
+      return response.json();
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function formatDate(value) {
+      const date = value ? new Date(value) : null;
+      return date && !Number.isNaN(date.getTime()) ? date.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
+    }
+
+    function updateSummary() {
+      document.getElementById("totalCount").textContent = leads.length;
+      document.getElementById("newCount").textContent = leads.filter(lead => lead.status === "New").length;
+      document.getElementById("progressCount").textContent = leads.filter(lead => ["In Review", "Sanctioned"].includes(lead.status)).length;
+    }
+
+    function filteredLeads() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      return leads.filter(lead => {
+        const matchesStatus = status === "All" || lead.status === status;
+        const haystack = [lead.name, lead.phone, lead.service, lead.amount].join(" ").toLowerCase();
+        return matchesStatus && haystack.includes(query);
+      });
+    }
+
+    function renderLeads() {
+      const visibleLeads = filteredLeads();
+      leadsTable.innerHTML = visibleLeads.map(lead => {
+        const id = encodeURIComponent(lead.id);
+        const phone = String(lead.phone || "").replace(/\D/g, "").slice(-10);
+        const whatsapp = phone.length === 10
+          ? `<a href="https://wa.me/91${phone}" target="_blank" rel="noopener" class="inline-flex items-center rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500">WhatsApp</a>`
+          : `<span class="text-xs text-slate-500">Invalid phone</span>`;
+        const statusOptions = STATUSES.map(status => `<option${lead.status === status ? " selected" : ""}>${escapeHTML(status)}</option>`).join("");
+        return `<tr>
+          <td class="whitespace-nowrap px-4 py-4 text-slate-400">${escapeHTML(formatDate(lead.created_at))}</td>
+          <td class="px-4 py-4 font-semibold text-white">${escapeHTML(lead.name)}</td>
+          <td class="whitespace-nowrap px-4 py-4 text-slate-300">${escapeHTML(lead.phone)}</td>
+          <td class="px-4 py-4 text-slate-300">${escapeHTML(lead.service)}</td>
+          <td class="whitespace-nowrap px-4 py-4 text-slate-300">${escapeHTML(lead.amount || "—")}</td>
+          <td class="px-4 py-4"><select data-status-id="${id}" class="rounded-md border border-white/10 bg-midnight px-2 py-1.5 text-xs text-white outline-none focus:border-sapphire">${statusOptions}</select></td>
+          <td class="px-4 py-4"><div class="flex items-center gap-2">${whatsapp}<button data-delete-id="${id}" class="rounded-md border border-red-400/20 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10">Delete</button></div></td>
+        </tr>`;
+      }).join("");
+      document.getElementById("emptyState").classList.toggle("hidden", visibleLeads.length > 0);
+      updateSummary();
+    }
+
+    async function loadLeads() {
+      dashboardError.classList.add("hidden");
+      const records = await apiFetch(`leads?client_id=eq.${encodeURIComponent(EF_CLOUD.clientId)}&select=id,client_id,name,phone,service,amount,status,created_at&order=created_at.desc`);
+      leads = Array.isArray(records) ? records : [];
+      renderLeads();
+    }
+
+    async function refreshLeads() {
+      try { await loadLeads(); }
+      catch (error) {
+        dashboardError.textContent = error.message;
+        dashboardError.classList.remove("hidden");
+        if (!authSession) showLogin(error.message);
+      }
+    }
+
+    document.getElementById("togglePassword").addEventListener("click", event => {
+      const password = document.getElementById("loginPassword");
+      const visible = password.type === "password";
+      password.type = visible ? "text" : "password";
+      event.currentTarget.textContent = visible ? "Hide" : "Show";
+      event.currentTarget.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      loginError.classList.add("hidden");
+      const button = document.getElementById("loginButton");
+      button.disabled = true;
+      button.textContent = "Signing in…";
+      try {
+        if (!cloudConfigured()) throw new Error("Set EF_CLOUD.url and EF_CLOUD.apiKey in admin.html to connect this portal to Supabase.");
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        if (email !== OWNER_EMAIL) throw new Error("Use the configured owner email address.");
+        const session = await signIn(email, document.getElementById("loginPassword").value);
+        if (session.user?.email?.toLowerCase() !== OWNER_EMAIL) throw new Error("This Supabase account is not authorized for the owner portal.");
+        session.expires_at = Math.floor(Date.now() / 1000) + session.expires_in;
+        saveSession(session);
+        owner = session.user;
+        showDashboard();
+        await refreshLeads();
+      } catch (error) {
+        clearSession();
+        showLogin(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Sign in securely";
+      }
+    });
+
+    document.getElementById("refreshButton").addEventListener("click", refreshLeads);
+    document.getElementById("searchInput").addEventListener("input", renderLeads);
+    document.getElementById("statusFilter").addEventListener("change", renderLeads);
+    document.getElementById("addLeadButton").addEventListener("click", () => {
+      document.getElementById("manualLeadForm").reset();
+      document.getElementById("modalError").classList.add("hidden");
+      leadModal.showModal();
+    });
+    document.getElementById("closeModal").addEventListener("click", () => leadModal.close());
+    document.getElementById("cancelModal").addEventListener("click", () => leadModal.close());
+
+    document.getElementById("manualLeadForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("saveManualLead");
+      const error = document.getElementById("modalError");
+      const data = new FormData(form);
+      error.classList.add("hidden");
+      button.disabled = true;
+      try {
+        await apiFetch("leads", {
+          method: "POST",
+          body: JSON.stringify({
+            client_id: EF_CLOUD.clientId,
+            name: data.get("name").trim(),
+            phone: data.get("phone").trim(),
+            service: data.get("service").trim(),
+            amount: data.get("amount").trim(),
+            status: "New"
+          })
+        });
+        leadModal.close();
+        await loadLeads();
+      } catch (requestError) {
+        error.textContent = requestError.message;
+        error.classList.remove("hidden");
+      } finally { button.disabled = false; }
+    });
+
+    leadsTable.addEventListener("change", async event => {
+      const id = event.target.dataset.statusId;
+      if (!id) return;
+      const select = event.target;
+      select.disabled = true;
+      try {
+        await apiFetch(`leads?id=eq.${id}&client_id=eq.${encodeURIComponent(EF_CLOUD.clientId)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: select.value })
+        });
+        const lead = leads.find(item => String(item.id) === decodeURIComponent(id));
+        if (lead) lead.status = select.value;
+        renderLeads();
+      } catch (error) {
+        dashboardError.textContent = error.message;
+        dashboardError.classList.remove("hidden");
+        await refreshLeads();
+      } finally { select.disabled = false; }
+    });
+
+    leadsTable.addEventListener("click", async event => {
+      const encodedId = event.target.dataset.deleteId;
+      if (!encodedId) return;
+      const id = decodeURIComponent(encodedId);
+      if (!window.confirm("Delete this lead permanently?")) return;
+      event.target.disabled = true;
+      try {
+        await apiFetch(`leads?id=eq.${encodeURIComponent(id)}&client_id=eq.${encodeURIComponent(EF_CLOUD.clientId)}`, { method: "DELETE" });
+        leads = leads.filter(lead => String(lead.id) !== id);
+        renderLeads();
+      } catch (error) {
+        dashboardError.textContent = error.message;
+        dashboardError.classList.remove("hidden");
+      }
+    });
+
+    function csvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
+    document.getElementById("exportButton").addEventListener("click", () => {
+      const rows = [["Date & Time", "Customer Name", "Phone", "Loan / Service Type", "Amount", "Status"],
+        ...filteredLeads().map(lead => [formatDate(lead.created_at), lead.name, lead.phone, lead.service, lead.amount, lead.status])];
+      const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "expert-fintech-leads.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      let logoutMessage = "";
+      try {
+        const token = await validAccessToken();
+        const response = await fetch(`${EF_CLOUD.url}/auth/v1/logout`, {
+          method: "POST",
+          headers: { ...authHeaders(), Authorization: `Bearer ${token}` }
+        });
+        if (!response.ok) throw new Error("The server could not revoke the session.");
+      } catch (error) {
+        logoutMessage = `${error.message} You have been signed out on this device.`;
+      } finally {
+        clearSession();
+        leads = [];
+        showLogin(logoutMessage);
+      }
+    });
+
+    async function restoreOwnerSession() {
+      if (!cloudConfigured()) return;
+      authSession = readSession();
+      if (!authSession) return;
+      owner = authSession.user;
+      if (owner?.email?.toLowerCase() !== OWNER_EMAIL) {
+        clearSession();
+        return;
+      }
+      showDashboard();
+      await refreshLeads();
+    }
+
+    restoreOwnerSession();
+  </script>
+</body>
+</html>
